@@ -1,0 +1,365 @@
+/* ==========================================================
+   Day 07 - Intern Registration Page
+   Traditional layout only: floats, inline-block and positioning.
+   ========================================================== */
+
+/* Why border-box: with content-box, width: 100% plus padding and border
+   makes an element wider than its parent. border-box counts padding and
+   border inside the width, so sizes behave the way you read them.
+   Setting it on html and inheriting keeps it easy to override later. */
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+:root {
+  --ink: #1f2933;
+  --muted: #5f6b76;
+  --line: #d5dbe1;
+  --page: #eef2f5;
+  --brand: #1d6f6a;
+  --brand-dark: #14524e;
+  --warn: #c2410c;
+  --good: #2f855a;
+  --bad: #c53030;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin: 0 0 16px; font-size: 1.4rem; }
+h3 { margin: 0 0 8px; font-size: 1.05rem; }
+
+/* ---------- Sticky navigation ---------- */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;              /* stays above the cards and the badge */
+  background: var(--brand-dark);
+}
+
+.top-nav ul {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.top-nav li { display: inline-block; }
+
+.top-nav a {
+  display: inline-block;
+  padding: 14px 14px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.top-nav a:hover,
+.top-nav a:focus-visible { background: var(--brand); outline: none; }
+
+/* ---------- Header: relative position + decorative pseudo-element ---------- */
+.page-header {
+  position: relative;
+  overflow: hidden;          /* clips the decorative circle */
+  padding: 48px 16px;
+  text-align: center;
+  color: #fff;
+  background: var(--brand);
+}
+
+.page-header::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.page-header h1,
+.page-header p {
+  position: relative;        /* keeps the text above the circle */
+  margin: 0;
+}
+
+.page-header p { margin-top: 8px; }
+
+/* ---------- Container and cards ---------- */
+.container {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+.card {
+  position: relative;        /* containing block for the absolute badge */
+  margin-bottom: 32px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(31, 41, 51, 0.1);
+  scroll-margin-top: 70px;   /* sticky nav no longer covers the heading after a jump */
+}
+
+/* Decorative marker without extra HTML */
+.card h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  margin-right: 10px;
+  vertical-align: -2px;
+  border-radius: 3px;
+  background: var(--warn);
+}
+
+/* Odd/even card accent using :nth-child() */
+.card:nth-child(odd) { border-left: 5px solid var(--brand); }
+.card:nth-child(even) { border-left: 5px solid var(--warn); }
+
+/* Highlights the section you jumped to from the nav */
+.card:target { box-shadow: 0 4px 16px rgba(29, 111, 106, 0.3); }
+
+.badge {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  z-index: 2;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  color: #fff;
+  background: var(--warn);
+  border-radius: 999px;
+}
+
+/* ---------- Two columns with floats ---------- */
+.col { width: 48%; }
+.col-left { float: left; }
+.col-right { float: right; }
+
+/* Without this the floated columns have no height, so the card border
+   collapses around nothing. clear: both on the pseudo-element fixes it. */
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ---------- Form ---------- */
+fieldset {
+  margin: 0 0 20px;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+legend { padding: 0 8px; font-weight: 600; }
+
+label {
+  display: block;
+  margin: 14px 0 4px;
+  font-weight: 600;
+}
+
+.required-label::after {
+  content: " *";
+  color: var(--bad);
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;               /* safe because of border-box */
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* required */
+input:required:not([type="checkbox"]),
+select:required {
+  border-left: 4px solid var(--brand);
+}
+
+/* focus */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(29, 111, 106, 0.25);
+}
+
+/* valid / invalid: only after the user has typed something */
+input:not(:placeholder-shown):valid { border-color: var(--good); }
+input:not(:placeholder-shown):invalid { border-color: var(--bad); }
+
+/* disabled */
+input:disabled {
+  color: var(--muted);
+  background: #e9edf0;
+  cursor: not-allowed;
+}
+
+/* checked */
+input[type="checkbox"] {
+  display: inline-block;
+  margin: 18px 8px 0 0;
+  accent-color: var(--brand);
+}
+
+.checkbox-label {
+  display: inline-block;
+  max-width: calc(100% - 30px); /* keeps the text beside the checkbox on narrow screens */
+  margin: 18px 0 0;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+input[type="checkbox"]:checked + .checkbox-label {
+  color: var(--good);
+  font-weight: 600;
+}
+
+button {
+  padding: 10px 24px;
+  font: inherit;
+  color: #fff;
+  background: var(--brand);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--brand-dark); }
+button:active { background: #0e3b38; }
+
+/* ---------- Table ---------- */
+.table-wrapper {
+  overflow-x: auto;          /* wide table scrolls inside the card */
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse; /* one shared border between cells, not a double line */
+}
+
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+thead th {
+  color: #fff;
+  background: var(--brand-dark);
+}
+
+tbody tr:nth-child(even) { background: #f3f6f8; }
+tbody tr:hover { background: #e3eeed; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* Status label with a small dot added by ::before */
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-approved { color: var(--good); }
+.status-pending { color: var(--warn); }
+
+/* ---------- Notes: long content handled with overflow ---------- */
+.notes {
+  max-height: 120px;
+  padding: 12px 16px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;   /* the long URL wraps instead of spilling out */
+  background: #f8fafb;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.notes p { margin: 0 0 10px; }
+
+/* ---------- z-index demo ---------- */
+.stack {
+  position: relative;
+  height: 110px;
+  margin-bottom: 24px;
+}
+
+.layer {
+  position: absolute;
+  width: 220px;
+  height: 80px;
+  padding: 12px;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.layer-back {
+  top: 0;
+  left: 0;
+  z-index: 1;
+  background: var(--brand);
+}
+
+/* Higher z-index puts this box on top where the two overlap */
+.layer-front {
+  top: 30px;
+  left: 90px;
+  z-index: 2;
+  background: var(--warn);
+}
+
+/* ---------- display: none vs visibility: hidden ---------- */
+/* display: none removes the element from the layout, so it takes no space.
+   visibility: hidden hides it but keeps its space, which leaves a gap. */
+.hide-demo p {
+  margin: 0;
+  padding: 6px 12px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.gone { display: none; }
+.invisible { visibility: hidden; }
+
+/* ==========================================================
+   DevTools fixes (found with the box model panel and Computed tab)
+   1. Inputs at width: 100% stuck out of the fieldset because padding and
+      border were added on top. Fixed with the global box-sizing: border-box.
+   2. The card border ended above the floated columns. The parent had zero
+      height, so .clearfix::after { clear: both } was added.
+   3. The badge appeared in the page corner. .card was missing
+      position: relative, so the badge used the page as its containing block.
+   4. Sticky nav covered section headings after clicking a link.
+      Fixed with scroll-margin-top on .card.
+   ========================================================== */
+
+@media (max-width: 600px) {
+  .col { float: none; width: 100%; }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intern Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky navigation -->
+  <nav class="top-nav">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#register">Register</a></li>
+      <li><a href="#interns">Interns</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#demo">Demos</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <h1>Summer Intern Registration</h1>
+    <p>Software Engineering Program, 2026 cohort</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Two-column section built with floats (no flexbox or grid) -->
+    <section id="about" class="card">
+      <span class="badge">Applications open</span>
+      <h2>About the program</h2>
+
+      <div class="columns clearfix">
+        <div class="col col-left">
+          <h3>What you will do</h3>
+          <p>Work on real web projects with a mentor, join weekly code reviews and present a small demo at the end of the program.</p>
+        </div>
+        <div class="col col-right">
+          <h3>What we look for</h3>
+          <p>Basic HTML, CSS and Git knowledge, and the habit of asking questions early. No professional experience is needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="card">
+      <h2>Registration form</h2>
+
+      <form action="#" method="get">
+        <fieldset>
+          <legend>Personal details</legend>
+
+          <label for="intern-id">Intern ID</label>
+          <input type="text" id="intern-id" value="Assigned after approval" disabled>
+
+          <label for="full-name" class="required-label">Full name</label>
+          <input type="text" id="full-name" name="full-name" placeholder="e.g. Ayesha Khan" required minlength="3">
+
+          <label for="email" class="required-label">Email</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" required>
+
+          <label for="track" class="required-label">Track</label>
+          <select id="track" name="track" required>
+            <option value="">Choose a track</option>
+            <option>Frontend</option>
+            <option>Backend</option>
+            <option>QA</option>
+          </select>
+
+          <input type="checkbox" id="agree" name="agree" required>
+          <label for="agree" class="checkbox-label">I confirm the details above are correct</label>
+        </fieldset>
+
+        <button type="submit">Register</button>
+      </form>
+    </section>
+
+    <section id="interns" class="card">
+      <h2>Registered interns</h2>
+
+      <!-- The wrapper scrolls sideways on small screens instead of breaking the layout -->
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Track</th>
+              <th>Start date</th>
+              <th>Status</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ayesha Khan</td><td>Frontend</td><td>2026-12-01</td><td><span class="status status-approved">Approved</span></td><td>ayesha.khan@example.com</td></tr>
+            <tr><td>Bilal Ahmed</td><td>Backend</td><td>2026-12-01</td><td><span class="status status-pending">Pending</span></td><td>bilal.ahmed@example.com</td></tr>
+            <tr><td>Hira Malik</td><td>QA</td><td>2026-12-08</td><td><span class="status status-approved">Approved</span></td><td>hira.malik@example.com</td></tr>
+            <tr><td>Usman Tariq</td><td>Frontend</td><td>2026-12-08</td><td><span class="status status-pending">Pending</span></td><td>usman.tariq@example.com</td></tr>
+            <tr><td>Sana Iqbal</td><td>Backend</td><td>2026-12-15</td><td><span class="status status-approved">Approved</span></td><td>sana.iqbal@example.com</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="notes" class="card">
+      <h2>Program notes</h2>
+
+      <!-- tabindex lets keyboard users scroll this box -->
+      <div class="notes" tabindex="0">
+        <p>Daily stand-up is at 10:00. Bring a laptop, a charger and your GitHub username. Every intern gets a mentor in the first week.</p>
+        <p>Submit weekly work through the shared repository: https://github.com/example-org/intern-program-2026/tree/main/submissions/week-01/frontend-track</p>
+        <p>Code reviews happen on Thursdays. Leave comments on at least two classmates' pull requests before the session.</p>
+        <p>The final demo is open to all staff. Prepare a five minute walkthrough and one slide about what you learned.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="card">
+      <h2>Layering and hiding</h2>
+
+      <h3>z-index</h3>
+      <div class="stack">
+        <div class="layer layer-back">Back (z-index: 1)</div>
+        <div class="layer layer-front">Front (z-index: 2)</div>
+      </div>
+
+      <h3>display: none vs visibility: hidden</h3>
+      <div class="hide-demo">
+        <p>Line one</p>
+        <p class="gone">Removed with display: none</p>
+        <p>Line two (sits right under line one)</p>
+        <p class="invisible">Hidden with visibility: hidden</p>
+        <p>Line three (a gap is left above it)</p>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
